@@ -5,3 +5,5 @@ def test_add():
 
 def test_multiply():
     assert multiply(4, 5) == 20
+def test_add():
+    assert add(2, 3) == 6  # Специально неправильный ответ
