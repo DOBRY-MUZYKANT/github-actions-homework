@@ -1,0 +1,13 @@
+name: Multi-Environment Deploy
+on:
+  push:
+    branches: [main, develop]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Target env: ${{ github.ref_name == 'main' && 'production' || 'staging' }}"
